@@ -414,11 +414,11 @@
                         <span>Masaüstü PC &amp; Sihirbaz</span>
                     </button>
 
-                    <button type="button" id="tab-btn-about" onclick="switchMainTab('about')"
+                    <a id="tab-btn-about" href="?tab=about#about" target="_blank" rel="noopener noreferrer"
                         class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 shrink-0 text-slate-400 hover:text-white cursor-pointer">
                         <i class="fa-solid fa-user-gear text-emerald-400"></i>
                         <span>Hakkımda</span>
-                    </button>
+                    </a>
                 </div>
 
                 <!-- Mobil Sağ Hızlı Müzik Aç/Kapat Butonu -->
@@ -458,7 +458,6 @@
     <div id="music-player-bar" class="fixed bottom-[58px] sm:bottom-2 left-2 right-2 sm:left-auto sm:right-4 z-40 sm:w-[370px] glass-panel rounded-2xl px-3 py-2 border border-cyan-500/25 shadow-2xl">
         <audio id="custom-audio-element" preload="none" loop></audio>
         <div class="flex items-center justify-between gap-2">
-            <!-- Ekolayzır + Şarkı Adı -->
             <div class="flex items-center gap-2.5 min-w-0 flex-1">
                 <div id="music-eq" class="w-7 h-7 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-end justify-center gap-[2px] p-1.5 shrink-0">
                     <span class="eq-bar"></span>
@@ -471,7 +470,6 @@
                 </div>
             </div>
 
-            <!-- Kontroller -->
             <div class="flex items-center gap-1 shrink-0">
                 <button type="button" onclick="prevMusicTrack()" aria-label="Önceki Şarkı"
                     class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center text-xs cursor-pointer">
@@ -485,7 +483,6 @@
                     class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center text-xs cursor-pointer">
                     <i class="fa-solid fa-forward-step"></i>
                 </button>
-                <!-- Masaüstü/Tablet Ses Kaydırıcısı -->
                 <input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.35" aria-label="Ses Seviyesi"
                     class="hidden sm:block w-16 accent-cyan-400 cursor-pointer ml-1">
             </div>
@@ -495,8 +492,8 @@
     <!-- ===================================================================== -->
     <!-- SEKME 4: HAKKIMDA BÖLÜMÜ                                              -->
     <!-- ===================================================================== -->
-    <div id="view-about" class="hidden flex-1 flex-col">
-        <section class="relative pt-10 pb-12 sm:pt-14 sm:pb-16 overflow-hidden border-b border-slate-800/70">
+    <div id="view-about" data-tab="about" class="hidden flex-1 flex-col">
+        <section id="about" class="relative pt-10 pb-12 sm:pt-14 sm:pb-16 overflow-hidden border-b border-slate-800/70">
             <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[620px] h-[280px] bg-emerald-500/10 blur-[120px] rounded-full pointer-events-none"></div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="max-w-3xl">
@@ -614,13 +611,11 @@
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-6">
-                        <a href="#laptop" onclick="event.preventDefault(); openTabInBlank('laptop');"
-                            target="_blank" rel="noopener noreferrer"
+                        <a href="?tab=laptop#laptop" target="_blank" rel="noopener noreferrer"
                             class="text-center py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-bold text-xs cursor-pointer">
                             2D Atölyeye Dön
                         </a>
-                        <a href="#3d" onclick="event.preventDefault(); openTabInBlank('3d');"
-                            target="_blank" rel="noopener noreferrer"
+                        <a href="?tab=3d#3d" target="_blank" rel="noopener noreferrer"
                             class="text-center py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-xs cursor-pointer">
                             3D Lab'ı Aç
                         </a>
@@ -638,7 +633,6 @@
             window.open(url.toString(), '_blank', 'noopener,noreferrer');
         }
     </script>
-
 
     <!-- MOBİL SABİT ALT GEZİNME ÇUBUĞU -->
     <nav aria-label="Mobil Ana Menü" class="sm:hidden fixed bottom-0 left-0 right-0 z-40 glass-panel border-t border-slate-800/90 px-1.5 py-1.5">
@@ -658,11 +652,11 @@
                 <i class="fa-solid fa-desktop text-sm"></i>
                 <span>PC Sihirbazı</span>
             </button>
-            <button type="button" id="mobile-tab-btn-about" onclick="switchMainTab('about')"
+            <a id="mobile-tab-btn-about" href="?tab=about#about" target="_blank" rel="noopener noreferrer"
                 class="py-2 px-1 rounded-xl text-[10px] font-semibold flex flex-col items-center justify-center gap-1 transition-all text-slate-400 hover:text-white">
                 <i class="fa-solid fa-user-gear text-sm text-emerald-400"></i>
                 <span>Hakkımda</span>
-            </button>
+            </a>
         </div>
     </nav>
 
@@ -989,13 +983,9 @@
     <!-- SEKME 2: AEROX PRO 16 — İNTERAKTİF 3D DONANIM LABORATUVARI            -->
     <!-- ===================================================================== -->
     <div id="view-3d" class="hidden relative flex-1 w-full overflow-hidden">
-        <!-- 3D Sahne Canvas Konteyneri -->
         <div id="canvas-container"></div>
-
-        <!-- 3D Hotspotlar Katmanı -->
         <div id="hotspots-layer" class="absolute inset-0 z-10 pointer-events-none overflow-hidden"></div>
 
-        <!-- 3D Laboratuvar Üst Durum ve Kontrol Çubuğu -->
         <div class="absolute top-2.5 left-2.5 right-2.5 sm:top-4 sm:left-5 sm:right-5 z-20 flex items-center justify-between gap-2 pointer-events-none">
             <div class="glass-panel px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl flex items-center gap-2.5 pointer-events-auto">
                 <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/25 shrink-0">
@@ -1032,7 +1022,6 @@
             </div>
         </div>
 
-        <!-- Sol Donanım Envanter & Söküm Listesi Çekmecesi -->
         <aside id="aerox-parts-drawer" class="absolute top-16 sm:top-24 left-2.5 right-2.5 sm:right-auto sm:left-4 z-30 sm:w-64 max-h-[52vh] sm:max-h-[calc(100%-190px)] glass-panel rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 hidden lg:flex flex-col shadow-2xl">
             <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/10">
                 <span class="text-xs font-mono uppercase tracking-wider text-slate-300 font-bold flex items-center gap-2">
@@ -1048,7 +1037,6 @@
             <div id="parts-list-container" class="overflow-y-auto custom-scroll space-y-1.5 pr-1"></div>
         </aside>
 
-        <!-- Üzerine Gelinen Parça Bildirim Rozeti -->
         <div id="hover-badge" class="hidden sm:block absolute top-20 left-1/2 -translate-x-1/2 z-20 pointer-events-none opacity-0 transition-opacity duration-200">
             <div class="glass-panel px-4 py-1.5 rounded-full border border-sky-400/40 flex items-center gap-2 shadow-lg">
                 <span id="hover-badge-dot" class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
@@ -1057,7 +1045,6 @@
             </div>
         </div>
 
-        <!-- Sağ / Alt Cam Efektli Detaylı Bilgi & Söküm Kartı -->
         <aside id="aerox-info-panel" class="closed absolute z-30 bottom-28 sm:bottom-auto md:top-24 right-2.5 left-2.5 md:left-auto md:right-5 md:w-[400px] max-h-[50vh] md:max-h-[calc(100%-210px)] glass-panel rounded-2xl sm:rounded-3xl flex flex-col overflow-hidden">
             <div class="p-4 border-b border-white/10 flex items-start justify-between gap-3 bg-white/[0.02]">
                 <div class="flex items-center gap-3">
@@ -1127,7 +1114,6 @@
             </div>
         </aside>
 
-        <!-- 3D Alt Kontrol Çubuğu -->
         <div class="absolute bottom-28 sm:bottom-16 left-1/2 -translate-x-1/2 z-20 w-[96%] max-w-4xl pointer-events-none">
             <div class="glass-panel p-1.5 sm:p-2 rounded-2xl sm:rounded-3xl flex items-center sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pointer-events-auto">
                 <button type="button" id="explode-all-btn" class="px-3 sm:px-3.5 py-2 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 shadow-lg shadow-sky-500/25 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer transition-all shrink-0">
@@ -1214,7 +1200,6 @@
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Masaüstü Donanım Kategorileri</h2>
                 </div>
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
-                    <!-- Mobil Arama Kutusu -->
                     <div class="relative md:hidden w-full">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                         <input type="text" id="mobile-global-search" placeholder="PC parçası, soket ara..."
@@ -3773,6 +3758,12 @@
                     if (clearBtn) clearBtn.classList.toggle('hidden', !searchQuery);
                     renderHardwareCards();
                 });
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            const requestedTab = (params.get('tab') || window.location.hash.replace('#', '') || '').toLowerCase();
+            if (['laptop', '3d', 'desktop', 'about'].includes(requestedTab) && requestedTab !== 'laptop') {
+                switchMainTab(requestedTab);
             }
         }
 
